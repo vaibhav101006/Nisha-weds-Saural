@@ -1,0 +1,1508 @@
+:root {
+  --pearl: #fbf9f4;
+  --pearl-deep: #f2ede2;
+  --pearl-card: #ffffff;
+  --kumkum: #7d1b22;
+  --kumkum-dark: #581016;
+  --kumkum-soft: #964147;
+  --slate-blue: #6e7e91;
+  --slate-pale: #e7ecf2;
+  --gold: #c4a052;
+  --gold-light: #e5cf94;
+  --gold-dark: #8c6d27;
+  --ink: #351417;
+  --shadow-paper: 0 22px 58px rgba(72, 22, 26, 0.12), 0 4px 14px rgba(72, 22, 26, 0.06);
+  --radius-sheet: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Serif Gujarati", "Cormorant Garamond", Georgia, serif;
+  color: var(--kumkum);
+  background-color: #eef1f5;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(196, 160, 82, 0.13), transparent 36%),
+    radial-gradient(circle at 86% 24%, rgba(110, 126, 145, 0.15), transparent 40%),
+    url("assets/floral-lattice.png");
+  background-size: auto, auto, 240px 200px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.curtain-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================================
+   FALLING PETALS LAYER
+========================================================= */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 12px;
+  height: 9px;
+  background: radial-gradient(circle at 30% 30%, #f6cfd3, #b5454e);
+  border-radius: 70% 30% 60% 40%;
+  opacity: 0;
+  animation: petalFall var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+.petal.gold {
+  background: radial-gradient(circle at 30% 30%, #faeaad, #cca245);
+}
+
+.petal.ivory {
+  background: radial-gradient(circle at 30% 30%, #ffffff, #dce2ea);
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift, 70px), 110vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   OPENING 3D DOUBLE DOORS (PAGE 1 SLATE-BLUE & GOLD GANESH SEAL)
+========================================================= */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1800px;
+  background: rgba(58, 22, 26, 0.25);
+  transition: opacity 0.6s ease 0.55s;
+}
+
+.curtain.is-opening {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.doors-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform-style: preserve-3d;
+}
+
+.door {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(180deg, #fcfbf7 0%, #f3f5f8 50%, #f8f3e8 100%);
+  border: 2px solid rgba(196, 160, 82, 0.72);
+  box-shadow: inset 0 0 60px rgba(110, 126, 145, 0.14);
+  transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.door-lattice-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/floral-lattice.png");
+  background-size: 220px 185px;
+  opacity: 0.42;
+}
+
+.door-left {
+  transform-origin: left center;
+  border-right: 1px solid rgba(196, 160, 82, 0.6);
+}
+
+.door-right {
+  transform-origin: right center;
+  border-left: 1px solid rgba(196, 160, 82, 0.6);
+}
+
+.curtain.is-opening .door-left {
+  transform: rotateY(-106deg);
+}
+
+.curtain.is-opening .door-right {
+  transform: rotateY(106deg);
+}
+
+.door-frame-inner {
+  position: relative;
+  margin: clamp(14px, 3vw, 28px);
+  height: calc(100% - clamp(28px, 6vw, 56px));
+  border: 2px solid rgba(196, 160, 82, 0.65);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.75), inset 0 0 0 7px rgba(110, 126, 145, 0.28);
+}
+
+.door-handle {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 76px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ecd89a, #9a792f, #ecd89a);
+  box-shadow: 0 4px 10px rgba(48, 28, 12, 0.3);
+}
+
+.door-handle-left {
+  right: 14px;
+}
+
+.door-handle-right {
+  left: 14px;
+}
+
+.curtain-centerpiece {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(600px, 92vw);
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 5;
+  background: radial-gradient(circle, rgba(251, 249, 244, 0.92) 48%, rgba(251, 249, 244, 0) 80%);
+  transition: opacity 0.45s ease, transform 0.5s ease;
+}
+
+.curtain.is-opening .curtain-centerpiece {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.invocations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 12px;
+  font-family: "Noto Serif Gujarati", "Cinzel", serif;
+  font-size: clamp(0.7rem, 1.45vw, 0.86rem);
+  font-weight: 600;
+  color: var(--kumkum);
+}
+
+.invocations.triple-bar {
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: clamp(0.68rem, 1.4vw, 0.85rem);
+}
+
+.dot-sep {
+  color: var(--gold-dark);
+}
+
+.curtain-kicker {
+  margin: 8px 0 4px;
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--gold-dark);
+}
+
+.crest-stage {
+  position: relative;
+  width: clamp(160px, min(46vw, 30vh), 280px);
+  height: clamp(160px, min(46vw, 30vh), 280px);
+  margin: 4px auto 8px;
+  display: grid;
+  place-items: center;
+}
+
+.crest-mandala {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  max-width: none;
+  opacity: 0.92;
+  animation: slowSpin 52s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.crest-button {
+  position: relative;
+  width: 74%;
+  height: 74%;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+  display: grid;
+  place-items: center;
+}
+
+.crest-button:hover,
+.crest-button:focus-visible {
+  transform: scale(1.05);
+  outline: none;
+}
+
+.crest-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(56, 20, 24, 0.25));
+}
+
+.crest-ring {
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(196, 160, 82, 0.55);
+  animation: pulseRing 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.curtain-couple {
+  margin: 2px 0 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px 14px;
+  font-weight: 700;
+}
+
+.guj-hero-name {
+  font-size: clamp(1.55rem, 4.2vw, 2.35rem);
+  color: var(--kumkum);
+  line-height: 1.2;
+}
+
+.curtain-amp {
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  color: var(--gold-dark);
+  font-weight: 600;
+}
+
+.curtain-date {
+  margin: 0 0 14px;
+  font-family: "Noto Sans Gujarati", "Cinzel", serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--slate-blue);
+}
+
+.curtain-hint {
+  margin: 10px 0 0;
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.76rem;
+  color: var(--kumkum-soft);
+}
+
+/* =========================================================
+   BUTTONS & CHIPS
+========================================================= */
+.btn-primary,
+.btn-outline,
+.chip-btn,
+.lang-toggle {
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--kumkum), var(--kumkum-dark));
+  color: #fffcf5;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(88, 16, 22, 0.24);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(88, 16, 22, 0.32);
+}
+
+.btn-primary.sm-pad {
+  padding: 9px 18px;
+  font-size: 0.82rem;
+}
+
+.btn-outline {
+  background: rgba(255, 253, 248, 0.9);
+  color: var(--kumkum);
+  border: 1.5px solid var(--kumkum);
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 0.88rem;
+}
+
+.btn-outline:hover {
+  background: rgba(125, 27, 34, 0.08);
+}
+
+.chip-btn {
+  font-size: 0.78rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 27, 34, 0.32);
+  background: rgba(255, 253, 248, 0.95);
+  color: var(--kumkum);
+}
+
+.chip-btn:hover {
+  background: var(--kumkum);
+  color: #ffffff;
+  border-color: var(--kumkum);
+}
+
+/* =========================================================
+   TOP UTILITY NAVIGATION BAR
+========================================================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 249, 244, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(196, 160, 82, 0.42);
+}
+
+.topbar-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--kumkum);
+}
+
+.brand-monogram {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #e7c96d;
+  background: radial-gradient(circle, #7d1b22, #531015);
+  color: #f6dc88;
+  font-family: "Noto Serif Gujarati", serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+}
+
+.brand-text {
+  font-family: "Alex Brush", cursive;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.desktop-nav a {
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--kumkum);
+  padding: 6px 9px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.desktop-nav a:hover {
+  background: rgba(125, 27, 34, 0.08);
+}
+
+.desktop-nav a.nav-cta {
+  background: var(--kumkum);
+  color: #fffcf5;
+  padding: 7px 15px;
+  border-radius: 999px;
+}
+
+.lang-toggle {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 160, 82, 0.8);
+  background: #ffffff;
+  color: var(--kumkum);
+  font-size: 0.78rem;
+}
+
+.lang-toggle:hover {
+  background: var(--pearl-deep);
+}
+
+/* =========================================================
+   PAPER SHEETS & TYPOGRAPHY
+========================================================= */
+.section {
+  padding: 26px 16px;
+}
+
+.paper-sheet {
+  --sheet-px: clamp(16px, 4.5vw, 54px);
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(24px, 4.5vw, 52px) var(--sheet-px);
+  border-radius: var(--radius-sheet);
+  background-color: var(--pearl);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.85), transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(231, 236, 242, 0.55), transparent 55%);
+  border: 1px solid rgba(196, 160, 82, 0.6);
+  box-shadow: var(--shadow-paper);
+  overflow: hidden;
+}
+
+.paper-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(196, 160, 82, 0.38);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.kankotri-heading {
+  margin: 4px 0 6px;
+  font-family: "Noto Serif Gujarati", "Cinzel", serif;
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  font-weight: 700;
+  color: var(--kumkum);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.kankotri-heading.sm {
+  font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+}
+
+.ornament-divider {
+  width: clamp(180px, 32vw, 270px);
+  margin: 4px auto 16px;
+  mix-blend-mode: multiply;
+}
+
+.ornament-divider.sm {
+  width: clamp(150px, 24vw, 210px);
+  margin: 6px auto 12px;
+}
+
+.ornament-divider.xs {
+  width: clamp(120px, 20vw, 175px);
+  margin: 6px auto 12px;
+}
+
+.section-diamond-heading {
+  font-family: "Noto Sans Gujarati", "Cinzel", serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--kumkum);
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.section-diamond-heading.lg {
+  font-size: clamp(1rem, 2.1vw, 1.2rem);
+}
+
+/* =========================================================
+   SECTION 1: HERO COVER (LAGNA MANGALYA)
+========================================================= */
+.cover-sheet {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.royal-border-top,
+.royal-border-bottom {
+  margin: 0 calc(-1 * var(--sheet-px));
+  pointer-events: none;
+}
+
+.royal-border-top img,
+.royal-border-bottom img {
+  width: 100%;
+  max-height: 76px;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.royal-border-bottom img {
+  transform: scaleY(-1);
+}
+
+.royal-border-top + .invocations {
+  margin-top: 12px;
+}
+
+.cover-title-stack {
+  text-align: center;
+}
+
+.honorific-row {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.honorific-chip {
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(110, 126, 145, 0.1);
+  border: 1px solid rgba(110, 126, 145, 0.35);
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate-blue);
+}
+
+.invocation-prose {
+  max-width: 760px;
+  margin: 0 auto 14px;
+  text-align: center;
+}
+
+.invocation-prose p {
+  margin: 4px 0;
+  font-size: clamp(0.92rem, 1.7vw, 1.06rem);
+  font-weight: 500;
+}
+
+.origin-tag {
+  font-weight: 600;
+  color: var(--slate-blue);
+}
+
+.parents-highlight {
+  font-weight: 700 !important;
+  font-size: clamp(0.98rem, 2vw, 1.18rem) !important;
+  color: var(--kumkum-dark);
+}
+
+.hero-union-grid {
+  max-width: 720px;
+  margin: 22px auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.union-guj-name {
+  margin: 0;
+  font-size: clamp(2rem, 4.8vw, 3.2rem);
+  font-weight: 700;
+  color: var(--kumkum);
+  line-height: 1.1;
+}
+
+.union-subname {
+  margin: 4px 0 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--kumkum-soft);
+}
+
+.union-subname.en-script {
+  font-family: "Alex Brush", cursive;
+  font-size: 1.65rem;
+  color: var(--gold-dark);
+}
+
+.shubh-lagna-img {
+  width: clamp(106px, 16vw, 148px);
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+
+.date-blessing {
+  margin-top: 10px !important;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* Live Countdown */
+.countdown-card {
+  max-width: 640px;
+  margin: 20px auto 26px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(196, 160, 82, 0.52);
+  text-align: center;
+}
+
+.countdown-caption {
+  margin: 0 0 12px;
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+}
+
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+  margin-bottom: 16px;
+}
+
+.count-box {
+  min-width: 60px;
+}
+
+.count-num {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--kumkum);
+}
+
+.count-unit {
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--slate-blue);
+}
+
+.count-sep {
+  font-family: "Cinzel", serif;
+  font-size: 1.35rem;
+  color: var(--gold-dark);
+  padding-bottom: 16px;
+}
+
+.cover-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* =========================================================
+   SECTION 1.5: PHOTO GALLERY & LIGHTBOX (9 PORTRAITS + 4 WIDE)
+========================================================= */
+.gallery-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.gallery-sub {
+  margin: 0;
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.86rem;
+  color: var(--kumkum-soft);
+}
+
+.photo-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gallery-frame {
+  margin: 0;
+  position: relative;
+  display: flex;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  padding: 4px;
+  background: linear-gradient(135deg, rgba(229, 207, 148, 0.85), rgba(110, 126, 145, 0.4));
+  box-shadow: 0 10px 24px rgba(72, 22, 26, 0.09);
+}
+
+.gallery-frame.arched {
+  border-top-left-radius: 105px;
+  border-top-right-radius: 105px;
+}
+
+.gallery-frame.wide {
+  grid-column: span 2;
+  aspect-ratio: 3 / 2;
+}
+
+.gallery-frame.featured {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+  height: 100%;
+  border-top-left-radius: 140px;
+  border-top-right-radius: 140px;
+}
+
+.photo-trigger {
+  position: relative;
+  display: block;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: inherit;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--pearl-deep);
+}
+
+.photo-trigger img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.55s ease;
+}
+
+.gallery-frame.wide .photo-trigger img {
+  object-position: center 26%;
+}
+
+.photo-trigger:hover img {
+  transform: scale(1.045);
+}
+
+.photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 10px 8px;
+  background: linear-gradient(180deg, transparent, rgba(58, 12, 16, 0.78));
+  color: #fffcf5;
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(28, 10, 12, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-figure {
+  margin: 0;
+  max-width: min(88vw, 660px);
+  max-height: 86vh;
+  text-align: center;
+}
+
+.lightbox-figure img {
+  max-height: 78vh;
+  width: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-figure figcaption {
+  margin-top: 10px;
+  font-family: "Cinzel", serif;
+  color: #f4ebd4;
+  letter-spacing: 0.12em;
+  font-size: 0.92rem;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: fixed;
+  background: rgba(251, 249, 244, 0.16);
+  border: 1px solid rgba(229, 207, 148, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-close {
+  top: 16px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  font-size: 1.6rem;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  font-size: 2rem;
+}
+
+.lightbox-nav.prev {
+  left: 16px;
+}
+
+.lightbox-nav.next {
+  right: 16px;
+}
+
+/* =========================================================
+   SECTION 2: MANGLIK AVSARO (PAGE 2) & MAP
+========================================================= */
+.manglik-hero-row {
+  max-width: 780px;
+  margin: 4px auto 14px;
+  display: grid;
+  grid-template-columns: 88px 1fr 88px;
+  align-items: center;
+  gap: 12px;
+}
+
+.devi-emblem {
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+
+.manglik-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.inline-ganesh {
+  width: 42px;
+  mix-blend-mode: multiply;
+}
+
+.shloka-box {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: rgba(125, 27, 34, 0.05);
+  border-left: 3px solid var(--gold);
+  border-right: 3px solid var(--gold);
+  text-align: center;
+  font-size: clamp(0.84rem, 1.6vw, 0.98rem);
+  font-weight: 600;
+}
+
+.ribbon-banner {
+  max-width: 780px;
+  margin: 18px auto 18px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--kumkum), var(--kumkum-dark));
+  border: 1.5px solid var(--gold-light);
+  color: #fffcf5;
+  text-align: center;
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(0.8rem, 1.65vw, 0.96rem);
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(88, 16, 22, 0.18);
+}
+
+.events-grid.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.events-grid.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 780px;
+  margin: 0 auto 24px;
+}
+
+.event-card,
+.bhojan-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(196, 160, 82, 0.55);
+  border-radius: 16px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(72, 22, 26, 0.05);
+}
+
+.event-kicker {
+  margin: 0 0 8px;
+  font-family: "Noto Sans Gujarati", "Cinzel", serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--kumkum);
+}
+
+.event-kicker.lg {
+  font-size: 1.15rem;
+}
+
+.event-time {
+  margin: 0 0 10px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.event-note,
+.event-date,
+.event-venue-lg {
+  margin: 4px 0 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--kumkum-soft);
+}
+
+.wedding-rituals-row {
+  max-width: 820px;
+  margin: 0 auto 22px;
+  display: grid;
+  grid-template-columns: 1fr 124px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.ritual-center-art img {
+  width: 112px;
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+
+.bhojan-card {
+  max-width: 780px;
+  margin: 0 auto 20px;
+}
+
+.bhojan-venue {
+  margin: 4px 0 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--kumkum-dark);
+}
+
+/* Visual Village Map Card */
+.venue-map-preview {
+  max-width: 780px;
+  margin: 0 auto;
+  border-radius: 16px;
+  border: 1px solid rgba(196, 160, 82, 0.6);
+  background: rgba(255, 255, 255, 0.94);
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(72, 22, 26, 0.08);
+}
+
+.map-visual-canvas {
+  position: relative;
+  height: 165px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(196, 160, 82, 0.4);
+}
+
+.village-map-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-pin-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--gold);
+  box-shadow: 0 6px 16px rgba(72, 22, 26, 0.14);
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--kumkum);
+}
+
+.map-pin-badge small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.68rem;
+  color: var(--slate-blue);
+}
+
+.pin-left {
+  top: 20px;
+  left: 20px;
+}
+
+.pin-right {
+  bottom: 20px;
+  right: 20px;
+}
+
+.pin-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--slate-blue);
+  box-shadow: 0 0 0 4px rgba(110, 126, 145, 0.25);
+  flex-shrink: 0;
+}
+
+.pin-dot.main {
+  background: var(--kumkum);
+  box-shadow: 0 0 0 4px rgba(125, 27, 34, 0.22);
+}
+
+.map-footer-bar {
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.map-caption-title {
+  margin: 0;
+  font-family: "Noto Sans Gujarati", "Cinzel", serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.map-caption-sub {
+  margin: 2px 0 0;
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.78rem;
+  color: var(--slate-blue);
+}
+
+/* =========================================================
+   SECTION 3: FAMILY, MAMERU, MEETHO TAHUKO & CONTACT
+========================================================= */
+.family-sheet {
+  text-align: center;
+}
+
+.family-panel {
+  margin-bottom: 26px;
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(196, 160, 82, 0.45);
+}
+
+.mameru-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 24px;
+  max-width: 720px;
+  margin: 0 auto 10px;
+}
+
+.mameru-grid p {
+  margin: 2px 0;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.elder-memory {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--kumkum-dark);
+}
+
+.two-col-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 28px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.three-col-names {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.family-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: clamp(0.84rem, 1.45vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.85;
+}
+
+.bottom-duet-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 92px 0.95fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.meetho-card,
+.aangnu-card {
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(231, 236, 242, 0.42), rgba(255, 255, 255, 0.95));
+  border: 1px solid rgba(196, 160, 82, 0.55);
+}
+
+.tahuko-poem {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.tahuko-kids {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--kumkum-dark);
+}
+
+.namaste-emblem img {
+  width: 78px;
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+
+.host-bold {
+  margin: 2px 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--kumkum-dark);
+}
+
+.host-addr {
+  margin: 6px 0 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--slate-blue);
+}
+
+.phone-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.phone-chip {
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--kumkum);
+  text-decoration: none;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px dashed rgba(125, 27, 34, 0.4);
+  background: #ffffff;
+}
+
+.phone-chip:hover {
+  background: rgba(125, 27, 34, 0.08);
+}
+
+/* =========================================================
+   FOOTER & MOBILE STICKY BOTTOM NAV
+========================================================= */
+.site-footer {
+  text-align: center;
+  padding: 24px 16px 88px;
+  color: var(--kumkum);
+}
+
+.footer-signoff {
+  margin: 0 0 6px;
+  font-family: "Noto Sans Gujarati", "Cinzel", serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+}
+
+.footer-names {
+  margin: 0 0 4px;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.footer-hashtag {
+  margin: 0 0 6px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.footer-meta {
+  margin: 0;
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.8rem;
+  color: var(--kumkum-soft);
+}
+
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 10px;
+  right: 10px;
+  z-index: 60;
+  background: rgba(88, 16, 22, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 6px 8px;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 12px 30px rgba(45, 10, 12, 0.34);
+}
+
+.mobile-bottom-nav a {
+  color: #fffcf5;
+  text-decoration: none;
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 7px 9px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-bottom-nav a.active-pill {
+  background: var(--gold-light);
+  color: #2f0b0e;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS (EVERY DEVICE FIT)
+========================================================= */
+@media (max-height: 680px) {
+  .curtain-centerpiece {
+    padding: 14px;
+  }
+  .crest-stage {
+    width: clamp(132px, 24vh, 200px);
+    height: clamp(132px, 24vh, 200px);
+  }
+  .curtain-date {
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 860px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+  }
+
+  .hero-union-grid,
+  .events-grid.three-col,
+  .events-grid.two-col,
+  .wedding-rituals-row,
+  .mameru-grid,
+  .two-col-names,
+  .three-col-names,
+  .bottom-duet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .manglik-hero-row {
+    grid-template-columns: 56px 1fr 56px;
+    gap: 8px;
+  }
+
+  .photo-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gallery-frame.featured {
+    aspect-ratio: 3 / 4;
+  }
+
+  .lightbox-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 1.6rem;
+  }
+
+  .lightbox-nav.prev {
+    left: 10px;
+  }
+
+  .lightbox-nav.next {
+    right: 10px;
+  }
+}
+
+@media (max-width: 540px) {
+  .section {
+    padding: 18px 10px;
+  }
+
+  .invocations.triple-bar {
+    justify-content: center;
+    gap: 4px 10px;
+  }
+
+  .map-visual-canvas {
+    height: auto;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 12px;
+  }
+
+  .village-map-svg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .map-pin-badge {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    z-index: 1;
+    max-width: 100%;
+    align-self: flex-start;
+  }
+
+  .pin-right {
+    align-self: flex-end;
+  }
+
+  .count-box {
+    min-width: 48px;
+  }
+
+  .count-sep {
+    font-size: 1.1rem;
+  }
+
+  .mobile-bottom-nav a {
+    font-size: 0.67rem;
+    padding: 6px 7px;
+  }
+}
