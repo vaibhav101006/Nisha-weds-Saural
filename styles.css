@@ -1128,14 +1128,10 @@ img {
   color: var(--slate-blue);
 }
 
-.pin-left {
-  top: 20px;
-  left: 20px;
-}
-
-.pin-right {
-  bottom: 20px;
-  right: 20px;
+.pin-center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .pin-dot {
@@ -1463,34 +1459,11 @@ img {
   }
 
   .map-visual-canvas {
-    height: auto;
-    min-height: 150px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 12px;
+    height: 150px;
   }
 
-  .village-map-svg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  .map-pin-badge {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    z-index: 1;
-    max-width: 100%;
-    align-self: flex-start;
-  }
-
-  .pin-right {
-    align-self: flex-end;
+  .pin-center {
+    max-width: calc(100% - 24px);
   }
 
   .count-box {
